@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ne-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভালোবাসার উপহার</title>
+<meta name="claude:search" content="A playful animated proposal page in romanized Nepali. Each tap on the no button makes the yes button bigger, and yes reveals two little chicks cuddling with floating hearts. Soft pink background.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;background:#f6d5dc}
+html,body{height:100%}
+body{margin:0;background:#f6d5dc;color:#8f1d38;font-family:'Noto Serif Bengali',serif;text-align:center;overflow-x:hidden}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;box-sizing:border-box}
+h1{margin:0;font-size:1.8rem;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;width:100%}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.4em .9em;color:#fff;cursor:pointer;max-width:100%}
+button:focus-visible{outline:3px solid #8f1d38;outline-offset:3px}
+#yes{background:#1f7a34;font-size:20px;transition:font-size .25s}
+#no{background:#b8152e;font-size:18px}
+.chicks{display:flex;animation:bob 1.2s ease-in-out infinite alternate}
+.chicks svg{width:150px;height:150px}
+#win,#two{display:none}
+#two{margin-left:-40px;transform:scaleX(-1)}
+.h{position:fixed;bottom:-40px;color:#d6335a;pointer-events:none;animation:up linear forwards}
+@keyframes bob{to{transform:translateY(-10px)}}
+@keyframes up{to{transform:translateY(-115vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.h{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="q" aria-live="polite">Ke timi malai maya garchhau?</h1>
+<div class="row" id="row"><button id="yes">Garchhu</button><button id="no">Gardina</button></div>
+<div class="chicks" aria-hidden="true">
+<svg viewBox="0 0 100 100" id="one"><path d="M48 18q-2-12 8-14-4 8 2 12" fill="#ffd34d"/><ellipse cx="50" cy="56" rx="34" ry="38" fill="#ffd34d"/><circle cx="38" cy="46" r="4" fill="#3b2418"/><circle cx="62" cy="46" r="4" fill="#3b2418"/><path d="M43 55h14l-7 10z" fill="#ee7b1c"/><circle cx="30" cy="59" r="6" fill="#ff9d9d"/><circle cx="70" cy="59" r="6" fill="#ff9d9d"/><path d="M38 92v6M62 92v6" stroke="#ee7b1c" stroke-width="5" stroke-linecap="round"/></svg>
+<span id="two"></span>
+</div>
+<p id="win">Yo screen ko screenshot pathau!<br><strong>Aaja dekhi hami relationship ma chhau 💑</strong></p>
+</main>
+<script>
+const M=['Sachchi?','Feri socha na','Pakka ho ta?','Mero man dukhchha','Dherai dherai dukhchha','Garchhu bhana na!'];
+const $=s=>document.querySelector(s);let n=0,size=20;
+$('#no').onclick=()=>{$('#no').textContent=M[n++%M.length];size=Math.min(size*1.25,72);$('#yes').style.fontSize='min('+size+'px,14vw)'};
+$('#yes').onclick=()=>{$('#q').textContent='Malai thaha thiyo, timi garchhu nai bhanchhau!';$('#row').style.display='none';$('#two').appendChild($('#one').cloneNode(true));$('#two').style.display='block';$('#win').style.display='block';
+for(let i=0;i<30;i++){const h=document.createElement('span');h.className='h';h.textContent=['🥰','💞','🌹','✨','😘'][i%5];h.style.left=Math.random()*95+'%';h.style.fontSize=14+Math.random()*28+'px';h.style.animationDuration=2.5+Math.random()*3+'s';document.body.append(h);setTimeout(()=>h.remove(),5600)}};
+</script>
+</body>
+</html>
